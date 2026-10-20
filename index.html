@@ -1,10 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Brushbytes Games</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BrushBytes Games</title>
+<meta name="description" content="Brushbytesgames is an independent game developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F3F1FB; --panel:#FFFFFF; --ink:#231F3B; --muted:#5C5878;
+  --cobalt:#3B4CCA; --tang:#FF7A3D; --mint:#2FBF84; --pink:#F2468E; --sun:#FFD23F;
+  --pixel:'Silkscreen','Courier New',monospace;
+  --sans:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--canvas:#16132B;--panel:#211D3D;--ink:#EEEBFF;--muted:#A9A4CC;--cobalt:#6677F0;--mint:#4BE0A3;--pink:#FF77AE}
+}
+:root[data-theme="dark"]{--canvas:#16132B;--panel:#211D3D;--ink:#EEEBFF;--muted:#A9A4CC;--cobalt:#6677F0;--mint:#4BE0A3;--pink:#FF77AE}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--canvas);color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0;gap:1rem;flex-wrap:wrap}
+.logo{font:700 1.15rem var(--pixel);text-decoration:none;display:flex;align-items:center;gap:.7rem}
+.logo img{width:40px;height:40px;object-fit:contain;display:block}
+nav{display:flex;gap:1.4rem;font-weight:600;align-items:center}
+nav a{text-decoration:none;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+nav a:hover{color:var(--ink)}
+nav svg{width:20px;height:20px;fill:currentColor}
+.hero{min-height:70vh;display:grid;grid-template-columns:1.3fr .7fr;gap:3rem;align-items:center;padding:3rem 0}
+.copy{display:grid;gap:1.75rem}
+h1{font:700 clamp(2.4rem,7.5vw,5.2rem)/1.02 var(--pixel);margin:0;letter-spacing:-.01em;max-width:11ch}
+.lead{max-width:46ch;color:var(--muted);font-size:1.2rem;margin:0}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{font:700 .9rem var(--pixel);border:3px solid var(--ink);background:var(--tang);color:#231F3B;padding:.7rem 1.1rem;text-decoration:none;display:inline-flex;align-items:center;gap:.6rem}
+.btn.alt{background:var(--panel);color:var(--ink)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.mark{justify-self:center;width:100%;max-width:300px}
+.mark img{width:100%;height:auto;display:block;object-fit:contain}
+footer{border-top:3px solid var(--ink);padding:1.5rem 0 2.5rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.95rem}
+footer span a{margin-left:1.2rem}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:2rem;min-height:0}
+  .mark{max-width:200px;justify-self:start;order:-1}
+}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+</style>
 </head>
 <body>
-    <h1>Hello World!</h1>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/" aria-label="Brushbytesgames home">
+      <img src="logo.svg" alt="BrushBytes Games Logo" width="40" height="40">
+      BrushBytes Games
+    </a>
+  </header>
+
+  <main class="hero">
+    <div class="copy">
+      <h1>We are Brushing the Bytes</h1>
+      <p class="lead">Follow along as we build and ship new games.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:admin@brushbytesgames.com">Contact us</a>
+        <a class="btn alt" href="https://github.com/brushbytesgames" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="mark">
+      <img src="logo.svg" alt="" aria-hidden="true">
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 BrushBytes Games</span>
+    <span><a href="mailto:admin@brushbytesgames.com">admin@brushbytesgames.com</a><a href="https://github.com/brushbytesgames" target="_blank" rel="noopener">github.com/brushbytesgames</a></span>
+  </footer>
+</div>
 </body>
 </html>
