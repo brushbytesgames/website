@@ -154,11 +154,35 @@
   }
 
   // ---------- Game page ----------
-  var gameRoot = document.querySelector('[data-game-id]');
-  if (gameRoot) {
+  // games/<id>/index.html is a copy of assets/game-page.html; everything on it comes from games.json.
+  var page = document.querySelector('[data-game-page]');
+  if (page) {
+    var m = location.pathname.match(/\/games\/([^\/]+)/);
+    var id = page.getAttribute('data-game-id') || (m && decodeURIComponent(m[1]));
     loadGames().then(function (list) {
-      var game = list.find(function (g) { return g.id === gameRoot.getAttribute('data-game-id'); });
-      if (!game) return;
+      var game = list.find(function (g) { return g.id === id; });
+      var title = document.querySelector('.game-title');
+      var desc = document.querySelector('.game-desc');
+      if (!game) {
+        title.textContent = 'Game not found';
+        desc.textContent = 'This game is not in the library.';
+        return;
+      }
+      document.title = game.title + ' · BrushBytes Games';
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta && game.description) meta.setAttribute('content', game.description);
+      title.textContent = game.title;
+      desc.textContent = game.description || '';
+      var slot = document.querySelector('.game-player');
+      if (slot && (game.links || {}).web) {
+        var frame = document.createElement('iframe');
+        frame.src = 'play/index.html';
+        frame.title = game.title;
+        frame.allow = 'fullscreen; autoplay; gamepad';
+        frame.setAttribute('allowfullscreen', '');
+        slot.className = 'player' + (game.portrait ? ' portrait' : '');
+        slot.appendChild(frame);
+      }
       var box = document.querySelector('.game-links .platforms');
       if (box) renderPlatforms(box, game, true);
     });

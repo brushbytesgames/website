@@ -2,28 +2,42 @@
 
 Static site served by GitHub Pages at www.brushbytesgames.com. No build step.
 
-## Add a game from a zip (recommended)
+## Games
 
-```bash
-python3 scripts/add_game.py path/to/game.zip --title "Space Cats" --description "Herd cats across the galaxy." \
-  --google-play "https://play.google.com/store/apps/details?id=..." --steam "https://store.steampowered.com/app/..."
+The site has no scripts. Game releases are published by the release workflow of each game repo
+(for example `brushbytesgames/game-project-1`): it copies the files below and updates `games.json`.
+
+```
+games.json                  list of games shown in the library
+games/<id>/index.html       copy of assets/game-page.html (shared game page)
+games/<id>/play/index.html  the web build (single HTML file), shown in the player
+games/<id>/cover.png        card image
 ```
 
-- If the zip contains an `index.html` (web build), it is unpacked to `games/<id>/play/` and shown on the game page.
-- A `cover.png` / `cover.jpg` / `cover.webp` at the zip root (or `--cover file`) becomes the card image.
-- The id comes from the zip name (`space-cats.zip` -> `/games/space-cats/`); override with `--id`.
-- Running it again for the same id updates the entry; use `--force` to replace the web build.
-- Store-only flags: `--google-play`, `--app-store`, `--steam`, `--youtube`. `--no-web` skips the build. `--dry-run` changes nothing.
+`games.json` entry; list only the platforms the game is on:
 
-## Add or edit a game by hand
+```json
+{
+  "id": "grumpys-station",
+  "title": "Grumpy's Station",
+  "description": "One line about the game.",
+  "cover": "/games/grumpys-station/cover.png",
+  "color": "#1F3FD1",
+  "page": true,
+  "portrait": true,
+  "links": { "web": true, "googlePlay": "https://play.google.com/store/apps/details?id=..." }
+}
+```
 
-1. Add an entry to `games.json`. Only list the platforms the game is on:
-   - `web: true` means the game is playable on its own page, `/games/<id>/`.
-   - `googlePlay`, `appStore`, `steam`, `youtube` take store URLs.
-   - `cover` is an optional image path (square works best); without it `color` is shown.
-   - `page: true` shows a "Game page" link in the modal.
-2. For a game page, create `games/<id>/index.html` from `scripts/game-page.template.html`
-   (replace `{{ID}}`, `{{TITLE}}`, `{{DESCRIPTION}}`, `{{PLAYER}}`). Store buttons are filled in from `games.json`.
+- `web: true`: playable on `/games/<id>/` (needs `play/index.html`).
+- `googlePlay`, `appStore`, `steam`, `youtube`: store URLs.
+- `cover` is optional; without it `color` is shown.
+- `page: true` shows a "Game page" link in the modal. `portrait: true` uses a phone-shaped player.
+
+### Add a store-only game by hand
+
+Add an entry to `games.json` with store links only. For a game page, also copy
+`assets/game-page.html` to `games/<id>/index.html`; title, text and buttons come from `games.json`.
 
 ## Brand
 
