@@ -29,7 +29,7 @@ games/<id>/cover.png        card image
 }
 ```
 
-- `web: true`: playable on `/games/<id>/` (needs `play/index.html`).
+- `web: true`: playable on `/games/<id>/` (needs `play/index.html`). The PLAY button opens it full screen.
 - `googlePlay`, `appStore`, `steam`, `youtube`: store URLs.
 - `cover` is optional; without it `color` is shown.
 - `page: true` shows a "Game page" link in the modal. `portrait: true` uses a phone-shaped player.

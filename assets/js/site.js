@@ -57,22 +57,15 @@
     });
   }
   function platformButton(l, primary) {
-    var a = el('a', { href: l.url, class: 'pf' + (primary ? ' pf-primary' : ''), style: '--brand: ' + l.p.brand }, [icon(l.p.icon)]);
+    var a = el('a', { href: l.url, class: 'pf' + (primary ? ' pf-primary' : ''), style: '--brand: ' + l.p.brand, 'data-key': l.p.key }, [icon(l.p.icon)]);
     a.appendChild(document.createTextNode(primary ? l.p.cta : l.p.label));
     if (!/^\//.test(l.url)) { a.target = '_blank'; a.rel = 'noopener'; }
     return a;
   }
-  // primaryIsPage: on the game page itself the "web" link would point to the same page, so skip it.
-  function renderPlatforms(container, game, skipWeb) {
+  function renderPlatforms(container, game) {
     container.textContent = '';
-    var all = linksOf(game);
-    var ls = all.filter(function (l) { return !(skipWeb && l.p.key === 'web'); });
-    if (!ls.length) {
-      // On a game page whose only platform is the page itself there is nothing else to link to.
-      if (all.length) container.hidden = true;
-      else container.appendChild(el('p', { class: 'soon', text: 'Coming soon' }));
-      return;
-    }
+    var ls = linksOf(game);
+    if (!ls.length) { container.appendChild(el('p', { class: 'soon', text: 'Coming soon' })); return; }
     container.appendChild(platformButton(ls[0], true));
     if (ls.length > 1) container.appendChild(el('div', { class: 'platforms-more' }, ls.slice(1).map(function (l) { return platformButton(l, false); })));
   }
@@ -84,6 +77,48 @@
     var img = el('img', { class: cls, alt: '', src: game.cover, style: style });
     img.addEventListener('error', function () { img.replaceWith(block); });
     return img;
+  }
+
+  // ---------- Fullscreen play ----------
+  // PLAY shows the web build over the whole screen: the Fullscreen API where the browser has it (Android, desktop,
+  // iPad); iPhone Safari has none for pages, so there the player covers the page and has its own close button.
+  function playFullscreen(box, onClose) {
+    var close = el('button', { class: 'icon-btn play-close', type: 'button', 'aria-label': 'Close game' });
+    close.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2"/></svg>';
+    box.classList.add('is-full');
+    box.appendChild(close);
+    root.classList.add('playing');
+    var open = true;
+    function done() {
+      if (!open) return;
+      open = false;
+      document.removeEventListener('fullscreenchange', onChange);
+      document.removeEventListener('keydown', onKey);
+      close.remove();
+      box.classList.remove('is-full');
+      root.classList.remove('playing');
+      if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+      if (onClose) onClose();
+    }
+    function onChange() { if (!document.fullscreenElement) done(); }
+    function onKey(e) { if (e.key === 'Escape' && !document.fullscreenElement) done(); }
+    close.addEventListener('click', done);
+    document.addEventListener('keydown', onKey);
+    if (box.requestFullscreen) {
+      box.requestFullscreen({ navigationUI: 'hide' }).then(function () {
+        document.addEventListener('fullscreenchange', onChange);
+      }).catch(function () {});
+    }
+    var frame = box.querySelector('iframe');
+    if (frame) frame.focus();
+  }
+  function gameFrame(game, src) {
+    return el('iframe', { src: src, title: game.title, allow: 'fullscreen; autoplay; gamepad', allowfullscreen: '' });
+  }
+  // The "web" button opens the game full screen instead of going to the game page.
+  function wirePlay(container, game, play) {
+    var btn = container.querySelector('.pf[data-key="web"]');
+    if (btn) btn.addEventListener('click', function (e) { e.preventDefault(); play(); });
   }
 
   function loadGames() {
@@ -103,7 +138,13 @@
       modal.querySelector('.modal-desc').textContent = game.description || '';
       var oldCover = modal.querySelector('.modal-cover');
       oldCover.replaceWith(coverImg(game, 'modal-cover'));
-      renderPlatforms(modal.querySelector('.platforms'), game, false);
+      renderPlatforms(modal.querySelector('.platforms'), game);
+      wirePlay(modal.querySelector('.platforms'), game, function () {
+        modal.close();
+        var box = el('div', { class: 'player-full' }, [gameFrame(game, gamePage(game) + 'play/index.html')]);
+        document.body.appendChild(box);
+        playFullscreen(box, function () { box.remove(); });
+      });
       var pageLink = modal.querySelector('.modal-page-link');
       pageLink.href = gamePage(game);
       pageLink.hidden = !game.page;
@@ -175,16 +216,15 @@
       desc.textContent = game.description || '';
       var slot = document.querySelector('.game-player');
       if (slot && (game.links || {}).web) {
-        var frame = document.createElement('iframe');
-        frame.src = 'play/index.html';
-        frame.title = game.title;
-        frame.allow = 'fullscreen; autoplay; gamepad';
-        frame.setAttribute('allowfullscreen', '');
         slot.className = 'player' + (game.portrait ? ' portrait' : '');
-        slot.appendChild(frame);
+        slot.appendChild(gameFrame(game, 'play/index.html'));
       }
       var box = document.querySelector('.game-links .platforms');
-      if (box) renderPlatforms(box, game, true);
+      if (box) {
+        renderPlatforms(box, game);
+        // PLAY puts the player that is already on the page into full screen (the game keeps its state).
+        wirePlay(box, game, function () { if (slot) playFullscreen(slot); });
+      }
     });
   }
 })();

@@ -156,7 +156,8 @@ img { max-width: 100%; display: block; }
 /* Portrait games ("portrait": true in games.json): phone-shaped player that fits the screen height. */
 .player.portrait { aspect-ratio: 9 / 16; width: min(100%, calc(85vh * 9 / 16)); margin-inline: auto; }
 .player iframe { width: 100%; height: 100%; border: 0; }
-.game-links { padding: 32px 0 80px; max-width: 560px; }
+.game-links { padding: 0 0 32px; max-width: 560px; }
+.game-player { margin-bottom: 80px; }
 
 @media (max-width: 600px) {
   .wrap { padding: 0 20px; }
@@ -168,3 +169,18 @@ img { max-width: 100%; display: block; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Full-screen play (PLAY button) */
+.player-full { display: none; }
+.player.is-full, .player-full.is-full {
+  display: block; position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; max-width: none;
+  aspect-ratio: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: #000;
+}
+.player-full iframe { width: 100%; height: 100%; border: 0; display: block; }
+:root.playing, :root.playing body { overflow: hidden; }
+/* Only needed where the browser has no real full screen (iPhone): there Esc / back is not available. */
+.play-close {
+  position: absolute; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  width: 36px; height: 36px; border: 0; background: rgba(0, 0, 0, .55); color: #FFFFFF;
+}
+.is-full:fullscreen .play-close { display: none; }
