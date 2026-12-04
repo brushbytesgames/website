@@ -65,8 +65,14 @@
   // primaryIsPage: on the game page itself the "web" link would point to the same page, so skip it.
   function renderPlatforms(container, game, skipWeb) {
     container.textContent = '';
-    var ls = linksOf(game).filter(function (l) { return !(skipWeb && l.p.key === 'web'); });
-    if (!ls.length) { container.appendChild(el('p', { class: 'soon', text: 'Coming soon' })); return; }
+    var all = linksOf(game);
+    var ls = all.filter(function (l) { return !(skipWeb && l.p.key === 'web'); });
+    if (!ls.length) {
+      // On a game page whose only platform is the page itself there is nothing else to link to.
+      if (all.length) container.hidden = true;
+      else container.appendChild(el('p', { class: 'soon', text: 'Coming soon' }));
+      return;
+    }
     container.appendChild(platformButton(ls[0], true));
     if (ls.length > 1) container.appendChild(el('div', { class: 'platforms-more' }, ls.slice(1).map(function (l) { return platformButton(l, false); })));
   }
