@@ -22,10 +22,8 @@ python3 scripts/add_game.py path/to/game.zip --title "Space Cats" --description 
    - `googlePlay`, `appStore`, `steam`, `youtube` take store URLs.
    - `cover` is an optional image path (square works best); without it `color` is shown.
    - `page: true` shows a "Game page" link in the modal.
-2. For a game page, copy `games/sample-game/` to `games/<id>/` and edit its
-   `data-game-id`, title, description and player. Store buttons are filled in from `games.json`.
-
-Platforms (labels, icons, hover colours, button priority) are defined in `PLATFORMS` in `assets/js/site.js`.
+2. For a game page, create `games/<id>/index.html` from `scripts/game-page.template.html`
+   (replace `{{ID}}`, `{{TITLE}}`, `{{DESCRIPTION}}`, `{{PLAYER}}`). Store buttons are filled in from `games.json`.
 
 ## Brand
 
