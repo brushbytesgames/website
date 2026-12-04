@@ -2,7 +2,20 @@
 
 Static site served by GitHub Pages at www.brushbytesgames.com. No build step.
 
-## Add or edit a game
+## Add a game from a zip (recommended)
+
+```bash
+python3 scripts/add_game.py path/to/game.zip --title "Space Cats" --description "Herd cats across the galaxy." \
+  --google-play "https://play.google.com/store/apps/details?id=..." --steam "https://store.steampowered.com/app/..."
+```
+
+- If the zip contains an `index.html` (web build), it is unpacked to `games/<id>/play/` and shown on the game page.
+- A `cover.png` / `cover.jpg` / `cover.webp` at the zip root (or `--cover file`) becomes the card image.
+- The id comes from the zip name (`space-cats.zip` -> `/games/space-cats/`); override with `--id`.
+- Running it again for the same id updates the entry; use `--force` to replace the web build.
+- Store-only flags: `--google-play`, `--app-store`, `--steam`, `--youtube`. `--no-web` skips the build. `--dry-run` changes nothing.
+
+## Add or edit a game by hand
 
 1. Add an entry to `games.json`. Only list the platforms the game is on:
    - `web: true` means the game is playable on its own page, `/games/<id>/`.

@@ -73,8 +73,11 @@
   // Cover image if games.json has one, otherwise a block in the game's colour.
   function coverImg(game, cls) {
     var style = '--cover: ' + (game.color || '');
-    if (game.cover) return el('img', { class: cls, alt: '', src: game.cover, style: style });
-    return el('span', { class: cls, 'aria-hidden': 'true', style: style });
+    var block = el('span', { class: cls, 'aria-hidden': 'true', style: style });
+    if (!game.cover) return block;
+    var img = el('img', { class: cls, alt: '', src: game.cover, style: style });
+    img.addEventListener('error', function () { img.replaceWith(block); });
+    return img;
   }
 
   function loadGames() {
