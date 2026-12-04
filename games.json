@@ -1,0 +1,46 @@
+{
+  "games": [
+    {
+      "id": "sample-game",
+      "title": "Sample Game",
+      "description": "Template entry. Replace with a real game, or copy this block for a new one.",
+      "cover": "",
+      "color": "#F4B183",
+      "page": true,
+      "links": {
+        "web": true,
+        "googlePlay": "https://play.google.com/store/apps/details?id=REPLACE_ME",
+        "appStore": "https://apps.apple.com/app/REPLACE_ME"
+      }
+    },
+    {
+      "id": "steam-only-example",
+      "title": "Steam-only Example",
+      "description": "Placeholder: a game that is only on Steam.",
+      "cover": "",
+      "color": "#A9B8F5",
+      "links": {
+        "steam": "https://store.steampowered.com/app/REPLACE_ME"
+      }
+    },
+    {
+      "id": "youtube-example",
+      "title": "YouTube Playables Example",
+      "description": "Placeholder: a game on YouTube Playables and Google Play.",
+      "cover": "",
+      "color": "#9FDCC0",
+      "links": {
+        "youtube": "https://www.youtube.com/playables/REPLACE_ME",
+        "googlePlay": "https://play.google.com/store/apps/details?id=REPLACE_ME"
+      }
+    },
+    {
+      "id": "coming-soon",
+      "title": "Coming Soon",
+      "description": "In development.",
+      "cover": "",
+      "color": "#E4E2DA",
+      "links": {}
+    }
+  ]
+}
