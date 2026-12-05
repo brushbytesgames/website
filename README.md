@@ -29,6 +29,7 @@ games/<id>/cover.png        card image
 - `web: true`: the game is at `games/<id>/index.html`. "Play now" in the game's window opens it full screen.
 - `googlePlay`, `appStore`, `steam`, `youtube`: store URLs.
 - `cover` is optional; without it `color` is shown.
+- `screenshots`: optional list of images (portrait, 540 × 960) shown in a sideways strip in the game's window.
 
 A store-only game needs only its `games.json` entry.
 
@@ -41,5 +42,5 @@ wordmark with GAMES, and the Bb icon. `favicon.svg` is the Bb icon on blue.
 ## Cache
 
 GitHub Pages lets browsers keep files for 10 minutes. `index.html` loads `site.css` and `site.js` with a
-version (`?v=20261205`): change it (today's date) in both places whenever either file changes, so visitors
+version (`?v=20261205-2`): change it (today's date, with `-2`, `-3` ... for more changes that day) in both places whenever either file changes, so visitors
 get the new file at once.

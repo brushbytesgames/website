@@ -7,7 +7,15 @@
       "cover": "/games/grumpys-station/cover.png",
       "links": {
         "web": true
-      }
+      },
+      "screenshots": [
+        "/games/grumpys-station/screens/1.jpg",
+        "/games/grumpys-station/screens/2.jpg",
+        "/games/grumpys-station/screens/3.jpg",
+        "/games/grumpys-station/screens/4.jpg",
+        "/games/grumpys-station/screens/5.jpg",
+        "/games/grumpys-station/screens/6.jpg"
+      ]
     }
   ]
 }
