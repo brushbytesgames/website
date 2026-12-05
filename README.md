@@ -42,5 +42,5 @@ wordmark with GAMES, and the Bb icon. `favicon.svg` is the Bb icon on blue.
 ## Cache
 
 GitHub Pages lets browsers keep files for 10 minutes. `index.html` loads `site.css` and `site.js` with a
-version (`?v=20261205-2`): change it (today's date, with `-2`, `-3` ... for more changes that day) in both places whenever either file changes, so visitors
+version (`?v=20261205-3`): change it (today's date, with `-2`, `-3` ... for more changes that day) in both places whenever either file changes, so visitors
 get the new file at once.
