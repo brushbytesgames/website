@@ -113,7 +113,7 @@ img { max-width: 100%; display: block; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--accent); }
 
-/* Platform buttons (modal + game page) */
+/* Platform buttons (modal) */
 .platforms { display: flex; flex-direction: column; gap: 10px; }
 .platforms-more { display: flex; gap: 10px; flex-wrap: wrap; }
 .pf {
@@ -139,25 +139,6 @@ img { max-width: 100%; display: block; }
 .modal-info { flex: 999 1 360px; padding: 36px 32px 32px; display: flex; flex-direction: column; gap: 14px; }
 .modal-info h3 { margin: 0; padding-right: 40px; font: 700 2rem/1.1 var(--display); letter-spacing: -.02em; }
 .modal-info p { margin: 0; color: var(--muted); }
-.modal-page-link { font-size: .875rem; color: var(--muted); }
-.modal-page-link:hover { color: var(--accent); }
-
-/* Game page */
-.game-hero { padding: 48px 0 32px; display: flex; flex-direction: column; gap: 16px; }
-.back { color: var(--muted); text-decoration: none; font-weight: 500; font-size: .9375rem; }
-.back:hover { color: var(--accent); }
-.game-hero h1 { margin: 0; font: 700 clamp(2.5rem, 6vw, 4.5rem)/1 var(--display); letter-spacing: -.03em; }
-.game-hero p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 1.125rem; }
-.player {
-  aspect-ratio: 16 / 9; border-radius: 20px; background: var(--chip); border: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); overflow: hidden;
-}
-.player:has(iframe) { padding: 0; }
-/* Portrait games ("portrait": true in games.json): phone-shaped player that fits the screen height. */
-.player.portrait { aspect-ratio: 9 / 16; width: min(100%, calc(85vh * 9 / 16)); margin-inline: auto; }
-.player iframe { width: 100%; height: 100%; border: 0; }
-.game-links { padding: 0 0 32px; max-width: 560px; }
-.game-player { margin-bottom: 80px; }
 
 @media (max-width: 600px) {
   .wrap { padding: 0 20px; }
@@ -172,7 +153,7 @@ img { max-width: 100%; display: block; }
 
 /* Full-screen play (PLAY button) */
 .player-full { display: none; }
-.player.is-full, .player-full.is-full {
+.player-full.is-full {
   display: block; position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; max-width: none;
   aspect-ratio: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: #000;
 }

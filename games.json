@@ -5,8 +5,6 @@
       "title": "Grumpy's Station",
       "description": "Jump between turnstiles and stop the card scans. Quick, cute, one-tap fun.",
       "cover": "/games/grumpys-station/cover.png",
-      "page": true,
-      "portrait": true,
       "links": {
         "web": true
       }
