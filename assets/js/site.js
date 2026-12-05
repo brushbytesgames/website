@@ -168,6 +168,30 @@
     return b;
   }
 
+  // ---------- Screenshots ----------
+  // A sideways strip of in-game images in the game's window; arrows where there is a mouse.
+  function renderScreens(box, game) {
+    box.textContent = '';
+    var shots = game.screenshots || [];
+    box.hidden = !shots.length;
+    if (!shots.length) return;
+    var strip = el('div', { class: 'screens', tabindex: '0', role: 'region', 'aria-label': game.title + ' screenshots' },
+      shots.map(function (src, i) {
+        return el('img', { src: src, alt: game.title + ' screenshot ' + (i + 1), loading: 'lazy', width: '540', height: '960' });
+      }));
+    function arrow(dir, label, d) {
+      var b = el('button', { class: 'screens-arrow screens-' + dir, type: 'button', 'aria-label': label }, [icon(d)]);
+      b.addEventListener('click', function () {
+        strip.scrollBy({ left: (dir === 'next' ? 1 : -1) * strip.clientWidth * 0.8, behavior: 'smooth' });
+      });
+      return b;
+    }
+    box.appendChild(strip);
+    box.appendChild(arrow('prev', 'Previous screenshots', 'M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z'));
+    box.appendChild(arrow('next', 'Next screenshots', 'M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z'));
+    strip.scrollLeft = 0;
+  }
+
   function loadGames() {
     return fetch('/games.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { return d.games || []; });
   }
@@ -205,6 +229,7 @@
       }
       var oldShare = modal.querySelector('.modal-share');
       oldShare.replaceWith(shareButton(game, 'modal-share', 'Share'));
+      renderScreens(modal.querySelector('.screens-box'), game);
       modal.showModal();
     }
     modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
