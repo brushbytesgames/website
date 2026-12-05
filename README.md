@@ -36,3 +36,4 @@ A store-only game needs only its `games.json` entry.
 
 `assets/brand/` holds the logo as outlined SVG: wordmark (light, dark, mono),
 wordmark with GAMES, and the Bb icon. `favicon.svg` is the Bb icon on blue.
+`og-image.png` (1200 × 630) is the link preview image (Open Graph tags in `index.html`).
