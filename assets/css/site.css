@@ -140,11 +140,52 @@ img { max-width: 100%; display: block; }
 .modal-info h3 { margin: 0; padding-right: 40px; font: 700 2rem/1.1 var(--display); letter-spacing: -.02em; }
 .modal-info p { margin: 0; color: var(--muted); }
 
+/* Phones */
 @media (max-width: 600px) {
-  .wrap { padding: 0 20px; }
-  .hero { padding: 56px 0 48px; }
-  .logo img { height: 30px; }
-  .nav { gap: 20px; }
+  .wrap { padding: 0 max(18px, env(safe-area-inset-left)) 0 max(18px, env(safe-area-inset-right)); }
+
+  /* Header: one row, logo left and theme button right; the page is one scroll, so the nav is left out. */
+  .site-header { flex-wrap: nowrap; padding: max(14px, env(safe-area-inset-top)) 0 14px; }
+  .logo img { height: 26px; }
+  .header-right { gap: 0; flex-wrap: nowrap; }
+  .nav { display: none; }
+  .icon-btn { width: 40px; height: 40px; }
+
+  .hero { padding: 32px 0 40px; gap: 20px; }
+  .hero h1 { font-size: 2.5rem; line-height: 1.05; }
+  .hero-row { gap: 24px; }
+  .lead { font-size: 1.0625rem; }
+  .btn-solid { width: 100%; text-align: center; }
+
+  .section { padding: 32px 0 48px; }
+  .section-head { margin-bottom: 20px; flex-wrap: nowrap; }
+  .section h2 { font-size: 1.625rem; }
+  /* Filters scroll sideways instead of wrapping under the title. */
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -18px; padding-right: 18px; }
+  .filters::-webkit-scrollbar { display: none; }
+  .pill { min-height: 38px; padding: 0 14px; font-size: .875rem; flex: none; }
+
+  /* Two cards per row, like an app library. */
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .card { gap: 8px; }
+  .cover-frame { border-radius: 14px; }
+  .card-title { font-size: 1rem; }
+  .card-meta { font-size: .8125rem; }
+
+  .contact { padding: 48px 0; gap: 20px; }
+  .contact h2 { font-size: 2.25rem; }
+  .contact-mail { font-size: 1.125rem; word-break: break-all; }
+  .site-footer { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+
+  /* Game window: a sheet from the bottom with an app-icon cover, so "Play now" is on screen at once. */
+  .modal {
+    width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 22px 22px 0 0;
+  }
+  .modal-body { flex-direction: column; flex-wrap: nowrap; }
+  .modal-cover { flex: none; width: 88px; height: 88px; min-height: 0; max-height: none; margin: 22px 0 0 18px; border-radius: 20px; }
+  .modal-info { flex: none; padding: 16px 18px max(20px, env(safe-area-inset-bottom)); gap: 10px; }
+  .modal-info h3 { font-size: 1.5rem; }
+  .modal-close { top: 10px; right: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
