@@ -144,6 +144,8 @@ img { max-width: 100%; display: block; }
   width: min(780px, calc(100% - 48px)); max-height: calc(100% - 48px); overflow: auto;
 }
 .modal::backdrop { background: rgba(10, 10, 14, .55); }
+.modal { overscroll-behavior: contain; }
+:root.modal-open, :root.modal-open body { overflow: hidden; }
 .modal-body { position: relative; display: flex; flex-wrap: wrap; }
 .modal-close { position: absolute; top: 14px; right: 14px; border: none; background: var(--chip); }
 /* The cover is shown like an app icon, so the window can grow (screenshots) without empty space under it. */

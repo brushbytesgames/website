@@ -230,8 +230,11 @@
       var oldShare = modal.querySelector('.modal-share');
       oldShare.replaceWith(shareButton(game, 'modal-share', 'Share'));
       renderScreens(modal.querySelector('.screens-box'), game);
+      // While the window is open the page behind it does not scroll.
+      root.classList.add('modal-open');
       modal.showModal();
     }
+    modal.addEventListener('close', function () { root.classList.remove('modal-open'); });
     modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
     modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
 
