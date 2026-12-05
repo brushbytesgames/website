@@ -122,6 +122,52 @@
     if (btn) btn.addEventListener('click', function (e) { e.preventDefault(); play(); });
   }
 
+  // ---------- Share ----------
+  // The shared link opens the site with the game's window: /#game=<id>.
+  var SHARE_ICON = 'M18 16.1c-.8 0-1.4.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.2-2.9-2.8-2.9z';
+  function shareUrl(game) { return location.origin + '/#game=' + encodeURIComponent(game.id); }
+  function toast(text) {
+    var old = document.querySelector('.toast');
+    if (old) old.remove();
+    var t = el('div', { class: 'toast', role: 'status', text: text });
+    // An open <dialog> sits above the page, so the message goes inside it.
+    var openDialog = document.querySelector('dialog[open]');
+    (openDialog || document.body).appendChild(t);
+    setTimeout(function () { t.remove(); }, 2200);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var area = el('textarea', { style: 'position:fixed;opacity:0' });
+      area.value = text;
+      (document.querySelector('dialog[open]') || document.body).appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      area.remove();
+      ok ? resolve() : reject();
+    });
+  }
+  // Phones (and some desktops) open their own share sheet; otherwise the link is copied.
+  function shareGame(game) {
+    var url = shareUrl(game);
+    if (navigator.share) {
+      navigator.share({ title: game.title + ' · BrushBytes Games', text: game.description || game.title, url: url })
+        .catch(function (e) { if (!e || e.name !== 'AbortError') copyThenTell(url); });
+      return;
+    }
+    copyThenTell(url);
+  }
+  function copyThenTell(url) {
+    copyText(url).then(function () { toast('Link copied'); }, function () { toast(url); });
+  }
+  function shareButton(game, cls, label) {
+    var b = el('button', { class: cls, type: 'button', 'aria-label': 'Share ' + game.title }, [icon(SHARE_ICON)]);
+    if (label) b.appendChild(document.createTextNode(label));
+    b.addEventListener('click', function (e) { e.stopPropagation(); shareGame(game); });
+    return b;
+  }
+
   function loadGames() {
     return fetch('/games.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { return d.games || []; });
   }
@@ -146,6 +192,8 @@
         document.body.appendChild(box);
         playFullscreen(box, function () { box.remove(); });
       });
+      var oldShare = modal.querySelector('.modal-share');
+      oldShare.replaceWith(shareButton(game, 'modal-share', 'Share'));
       modal.showModal();
     }
     modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
@@ -160,13 +208,14 @@
       shown.forEach(function (g) {
         var ls = linksOf(g);
         var meta = ls.length ? ls.map(function (l) { return l.p.short; }).join(' · ') : 'Coming soon';
-        var card = el('button', { class: 'card', type: 'button', 'aria-haspopup': 'dialog' }, [
+        // The card is a box with two buttons: the card itself (opens the window) and share on the cover.
+        var open = el('button', { class: 'card', type: 'button', 'aria-haspopup': 'dialog' }, [
           el('span', { class: 'cover-frame' }, [coverImg(g, 'cover')]),
           el('span', { class: 'card-title', text: g.title }),
           el('span', { class: 'card-meta', text: meta })
         ]);
-        card.addEventListener('click', function () { openModal(g); });
-        grid.appendChild(card);
+        open.addEventListener('click', function () { openModal(g); });
+        grid.appendChild(el('div', { class: 'card-box' }, [open, shareButton(g, 'card-share')]));
       });
     }
     function renderFilters() {
