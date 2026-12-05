@@ -49,6 +49,7 @@
     svg.appendChild(path);
     return svg;
   }
+  // games/<id>/ is the game itself (the web build's index.html).
   function gamePage(game) { return '/games/' + game.id + '/'; }
   function linksOf(game) {
     var links = game.links || {};
@@ -81,7 +82,7 @@
 
   // ---------- Fullscreen play ----------
   // PLAY shows the web build over the whole screen: the Fullscreen API where the browser has it (Android, desktop,
-  // iPad); iPhone Safari has none for pages, so there the player covers the page and has its own close button.
+  // iPad); iPhone Safari has none for pages, so there the game covers the page and has its own close button.
   function playFullscreen(box, onClose) {
     var close = el('button', { class: 'icon-btn play-close', type: 'button', 'aria-label': 'Close game' });
     close.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2"/></svg>';
@@ -115,7 +116,7 @@
   function gameFrame(game, src) {
     return el('iframe', { src: src, title: game.title, allow: 'fullscreen; autoplay; gamepad', allowfullscreen: '' });
   }
-  // The "web" button opens the game full screen instead of going to the game page.
+  // The "web" button opens the game full screen over the site (its link, /games/<id>/, is the game alone).
   function wirePlay(container, game, play) {
     var btn = container.querySelector('.pf[data-key="web"]');
     if (btn) btn.addEventListener('click', function (e) { e.preventDefault(); play(); });
@@ -141,13 +142,10 @@
       renderPlatforms(modal.querySelector('.platforms'), game);
       wirePlay(modal.querySelector('.platforms'), game, function () {
         modal.close();
-        var box = el('div', { class: 'player-full' }, [gameFrame(game, gamePage(game) + 'play/index.html')]);
+        var box = el('div', { class: 'player-full' }, [gameFrame(game, gamePage(game))]);
         document.body.appendChild(box);
         playFullscreen(box, function () { box.remove(); });
       });
-      var pageLink = modal.querySelector('.modal-page-link');
-      pageLink.href = gamePage(game);
-      pageLink.hidden = !game.page;
       modal.showModal();
     }
     modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
@@ -191,40 +189,6 @@
       if (g) openModal(g);
     }).catch(function () {
       grid.appendChild(el('p', { class: 'empty', text: 'Could not load the game list.' }));
-    });
-  }
-
-  // ---------- Game page ----------
-  // games/<id>/index.html is a copy of assets/game-page.html; everything on it comes from games.json.
-  var page = document.querySelector('[data-game-page]');
-  if (page) {
-    var m = location.pathname.match(/\/games\/([^\/]+)/);
-    var id = page.getAttribute('data-game-id') || (m && decodeURIComponent(m[1]));
-    loadGames().then(function (list) {
-      var game = list.find(function (g) { return g.id === id; });
-      var title = document.querySelector('.game-title');
-      var desc = document.querySelector('.game-desc');
-      if (!game) {
-        title.textContent = 'Game not found';
-        desc.textContent = 'This game is not in the library.';
-        return;
-      }
-      document.title = game.title + ' · BrushBytes Games';
-      var meta = document.querySelector('meta[name="description"]');
-      if (meta && game.description) meta.setAttribute('content', game.description);
-      title.textContent = game.title;
-      desc.textContent = game.description || '';
-      var slot = document.querySelector('.game-player');
-      if (slot && (game.links || {}).web) {
-        slot.className = 'player' + (game.portrait ? ' portrait' : '');
-        slot.appendChild(gameFrame(game, 'play/index.html'));
-      }
-      var box = document.querySelector('.game-links .platforms');
-      if (box) {
-        renderPlatforms(box, game);
-        // PLAY puts the player that is already on the page into full screen (the game keeps its state).
-        wirePlay(box, game, function () { if (slot) playFullscreen(slot); });
-      }
     });
   }
 })();

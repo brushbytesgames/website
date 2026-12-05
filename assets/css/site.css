@@ -113,7 +113,7 @@ img { max-width: 100%; display: block; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--accent); }
 
-/* Platform buttons (modal + game page) */
+/* Platform buttons (modal) */
 .platforms { display: flex; flex-direction: column; gap: 10px; }
 .platforms-more { display: flex; gap: 10px; flex-wrap: wrap; }
 .pf {
@@ -139,31 +139,53 @@ img { max-width: 100%; display: block; }
 .modal-info { flex: 999 1 360px; padding: 36px 32px 32px; display: flex; flex-direction: column; gap: 14px; }
 .modal-info h3 { margin: 0; padding-right: 40px; font: 700 2rem/1.1 var(--display); letter-spacing: -.02em; }
 .modal-info p { margin: 0; color: var(--muted); }
-.modal-page-link { font-size: .875rem; color: var(--muted); }
-.modal-page-link:hover { color: var(--accent); }
 
-/* Game page */
-.game-hero { padding: 48px 0 32px; display: flex; flex-direction: column; gap: 16px; }
-.back { color: var(--muted); text-decoration: none; font-weight: 500; font-size: .9375rem; }
-.back:hover { color: var(--accent); }
-.game-hero h1 { margin: 0; font: 700 clamp(2.5rem, 6vw, 4.5rem)/1 var(--display); letter-spacing: -.03em; }
-.game-hero p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 1.125rem; }
-.player {
-  aspect-ratio: 16 / 9; border-radius: 20px; background: var(--chip); border: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); overflow: hidden;
-}
-.player:has(iframe) { padding: 0; }
-/* Portrait games ("portrait": true in games.json): phone-shaped player that fits the screen height. */
-.player.portrait { aspect-ratio: 9 / 16; width: min(100%, calc(85vh * 9 / 16)); margin-inline: auto; }
-.player iframe { width: 100%; height: 100%; border: 0; }
-.game-links { padding: 0 0 32px; max-width: 560px; }
-.game-player { margin-bottom: 80px; }
-
+/* Phones */
 @media (max-width: 600px) {
-  .wrap { padding: 0 20px; }
-  .hero { padding: 56px 0 48px; }
-  .logo img { height: 30px; }
-  .nav { gap: 20px; }
+  .wrap { padding: 0 max(18px, env(safe-area-inset-left)) 0 max(18px, env(safe-area-inset-right)); }
+
+  /* Header: one row, logo left and theme button right; the page is one scroll, so the nav is left out. */
+  .site-header { flex-wrap: nowrap; padding: max(14px, env(safe-area-inset-top)) 0 14px; }
+  .logo img { height: 26px; }
+  .header-right { gap: 0; flex-wrap: nowrap; }
+  .nav { display: none; }
+  .icon-btn { width: 40px; height: 40px; }
+
+  .hero { padding: 32px 0 40px; gap: 20px; }
+  .hero h1 { font-size: 2.5rem; line-height: 1.05; }
+  .hero-row { gap: 24px; }
+  .lead { font-size: 1.0625rem; }
+  .btn-solid { width: 100%; text-align: center; }
+
+  .section { padding: 32px 0 48px; }
+  .section-head { margin-bottom: 20px; flex-wrap: nowrap; }
+  .section h2 { font-size: 1.625rem; }
+  /* Filters scroll sideways instead of wrapping under the title. */
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -18px; padding-right: 18px; }
+  .filters::-webkit-scrollbar { display: none; }
+  .pill { min-height: 38px; padding: 0 14px; font-size: .875rem; flex: none; }
+
+  /* Two cards per row, like an app library. */
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .card { gap: 8px; }
+  .cover-frame { border-radius: 14px; }
+  .card-title { font-size: 1rem; }
+  .card-meta { font-size: .8125rem; }
+
+  .contact { padding: 48px 0; gap: 20px; }
+  .contact h2 { font-size: 2.25rem; }
+  .contact-mail { font-size: 1.125rem; word-break: break-all; }
+  .site-footer { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+
+  /* Game window: a sheet from the bottom with an app-icon cover, so "Play now" is on screen at once. */
+  .modal {
+    width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 22px 22px 0 0;
+  }
+  .modal-body { flex-direction: column; flex-wrap: nowrap; }
+  .modal-cover { flex: none; width: 88px; height: 88px; min-height: 0; max-height: none; margin: 22px 0 0 18px; border-radius: 20px; }
+  .modal-info { flex: none; padding: 16px 18px max(20px, env(safe-area-inset-bottom)); gap: 10px; }
+  .modal-info h3 { font-size: 1.5rem; }
+  .modal-close { top: 10px; right: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -172,7 +194,7 @@ img { max-width: 100%; display: block; }
 
 /* Full-screen play (PLAY button) */
 .player-full { display: none; }
-.player.is-full, .player-full.is-full {
+.player-full.is-full {
   display: block; position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; max-width: none;
   aspect-ratio: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: #000;
 }
