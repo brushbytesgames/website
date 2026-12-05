@@ -183,15 +183,26 @@
     function openModal(game) {
       modal.querySelector('.modal-title').textContent = game.title;
       modal.querySelector('.modal-desc').textContent = game.description || '';
-      var oldCover = modal.querySelector('.modal-cover');
-      oldCover.replaceWith(coverImg(game, 'modal-cover'));
+      var cover = coverImg(game, 'modal-cover');
+      modal.querySelector('.modal-cover').replaceWith(cover);
       renderPlatforms(modal.querySelector('.platforms'), game);
-      wirePlay(modal.querySelector('.platforms'), game, function () {
+      function launch(src) {
         modal.close();
-        var box = el('div', { class: 'player-full' }, [gameFrame(game, gamePage(game))]);
+        var box = el('div', { class: 'player-full' }, [gameFrame(game, src)]);
         document.body.appendChild(box);
         playFullscreen(box, function () { box.remove(); });
-      });
+      }
+      wirePlay(modal.querySelector('.platforms'), game, function () { launch(gamePage(game)); });
+      // Hidden: three quick taps on the game's logo in this window open the game with its dev tools (?dev=1).
+      if ((game.links || {}).web) {
+        var taps = 0, tapTimer = null;
+        cover.addEventListener('click', function () {
+          taps += 1;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(function () { taps = 0; }, 600);
+          if (taps === 3) { taps = 0; launch(gamePage(game) + '?dev=1'); }
+        });
+      }
       var oldShare = modal.querySelector('.modal-share');
       oldShare.replaceWith(shareButton(game, 'modal-share', 'Share'));
       modal.showModal();
