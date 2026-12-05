@@ -37,3 +37,9 @@ A store-only game needs only its `games.json` entry.
 `assets/brand/` holds the logo as outlined SVG: wordmark (light, dark, mono),
 wordmark with GAMES, and the Bb icon. `favicon.svg` is the Bb icon on blue.
 `og-image.png` (1200 × 630) is the link preview image (Open Graph tags in `index.html`).
+
+## Cache
+
+GitHub Pages lets browsers keep files for 10 minutes. `index.html` loads `site.css` and `site.js` with a
+version (`?v=20261205`): change it (today's date) in both places whenever either file changes, so visitors
+get the new file at once.
